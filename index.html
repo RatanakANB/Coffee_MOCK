@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CozyBrew & Co. | Minimal Lifestyle & Specialty Coffee Shop</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Explore minimal specialty coffee gear, curated ceramic cups, and high-quality morning roasts. Designed for the minimal lifestyle.">
+  
+  <!-- Modern Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            amber: {
+              850: '#8A4F2A',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#FAF9F6] text-stone-900 min-h-screen flex flex-col selection:bg-amber-800 selection:text-white">
+
+  <!-- SECTION 1: HEADER & NAVBAR (No JavaScript, Pure Tailwind Hover Dropdowns) -->
+  <header class="sticky top-0 z-50 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Logo Element -->
+        <div class="flex-shrink-0 flex items-center">
+          <a href="index.html" class="flex items-center gap-2 group">
+            <span class="h-8 w-8 rounded-lg bg-amber-850 flex items-center justify-center text-white font-extrabold text-lg tracking-tighter shadow-sm transition-transform duration-200 group-hover:scale-105">C</span>
+            <span class="text-lg font-bold tracking-tight text-stone-900">CozyBrew<span class="text-amber-850">.</span></span>
+          </a>
+        </div>
+
+        <!-- Desktop Navigation Items -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="index.html" class="text-sm font-semibold text-amber-850 transition-colors duration-200 border-b-2 border-amber-850 py-1">Home</a>
+          <!-- Dropdown Element: pure CSS group-hover technique with Invisible Bridge padding -->
+          <div class="relative group">
+            <button class="inline-flex items-center gap-1 text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors duration-200 py-1">
+              Shop Gear
+              <svg class="h-4 w-4 text-stone-400 group-hover:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <!-- Dropdown Box (pt-2 acts as an invisible bridge between navbar and cards to prevent hover disappearing!) -->
+            <div class="absolute left-0 top-full pt-2 w-48 hidden group-hover:block transition-all duration-200 z-50">
+              <div class="rounded-xl bg-white border border-stone-200 shadow-lg py-2">
+                <a href="products.html" class="block px-4 py-2.5 text-sm text-stone-700 hover:bg-stone-50 hover:text-amber-850 font-medium">Coffee Beans</a>
+                <a href="products.html" class="block px-4 py-2.5 text-sm text-stone-700 hover:bg-stone-50 hover:text-amber-850 font-medium">Ceramic Mugs</a>
+                <a href="products.html" class="block px-4 py-2.5 text-sm text-stone-700 hover:bg-stone-50 hover:text-amber-850 font-medium">Brewing Kits</a>
+              </div>
+            </div>
+          </div>          <a href="bestsellers.html" class="text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors duration-200 py-1">Best Sellers</a>
+          <a href="subscriptions.html" class="text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors duration-200 py-1">Subscriptions</a>
+        </nav>
+
+        <!-- Search & Cart Buttons (Pure Mock placeholders) -->
+        <div class="flex items-center gap-4">
+          <!-- Search box mockup (Desktop) -->
+          <div class="hidden sm:block relative">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <svg class="h-4 w-4 text-stone-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </span>
+            <input type="text" placeholder="Search morning roasts..." class="w-48 bg-stone-100 hover:bg-stone-200/60 focus:bg-white text-xs text-stone-800 rounded-lg pl-9 pr-3 py-2 border border-stone-200 focus:outline-none focus:ring-1 focus:ring-amber-850 focus:border-amber-850 transition-all duration-200">
+          </div>
+
+          <!-- Cart Badge Mock -->
+          <a href="#" class="relative p-2 text-stone-700 hover:text-stone-900 transition-colors duration-200 rounded-lg hover:bg-stone-100">
+            <span class="absolute top-0 right-0 h-4 w-4 bg-amber-850 text-white rounded-full text-[10px] font-extrabold flex items-center justify-center">2</span>
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+      
+      <!-- Mobile Sub-navigation Menu (stacked layout for mobile instead of heavy hamburgers) -->
+      <div class="flex md:hidden items-center justify-center gap-6 py-2.5 border-t border-stone-200/60">
+        <a href="index.html" class="text-xs font-medium text-stone-600 hover:text-stone-900">Home</a>
+        <a href="products.html" class="text-xs font-medium text-stone-600 hover:text-stone-900">Products</a>
+        <a href="bestsellers.html" class="text-xs font-medium text-stone-600 hover:text-stone-900">Best Sellers</a>
+        <a href="subscriptions.html" class="text-xs font-medium text-stone-600 hover:text-stone-900">Subscriptions</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <main class="flex-grow">
+
+    <!-- SECTION 2: HERO SECTION -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+      <div class="bg-stone-100 rounded-3xl overflow-hidden border border-stone-200/80 shadow-sm relative">
+        <div class="grid grid-cols-1 lg:grid-cols-2 min-h-[500px]">
+          
+          <!-- Left Content Frame -->
+          <div class="p-8 sm:p-12 lg:p-16 flex flex-col justify-center items-start gap-6 max-w-xl z-10">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-800/10 text-amber-850 rounded-full text-xs font-semibold uppercase tracking-wider">
+              ☕ Hand-Crafted Mornings
+            </span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-stone-900 leading-none">
+              Slow drip.<br>Minimal thoughts.
+            </h1>
+            <p class="text-base text-stone-600 leading-relaxed">
+              Carefully curated single-origin coffee beans, modern matte ceramic drippers, and premium lifestyle essentials designed for the perfect morning ritual.
+            </p>
+            <div class="flex flex-wrap gap-4 w-full sm:w-auto">
+              <a href="products.html" class="inline-flex items-center justify-center bg-amber-850 hover:bg-amber-900 text-white font-semibold px-6 py-3.5 rounded-xl transition-all duration-200 text-sm tracking-wide shadow-sm w-full sm:w-auto">
+                Explore Collection
+              </a>
+              <a href="product-detail.html" class="inline-flex items-center justify-center border border-stone-300 hover:bg-stone-200/60 bg-white text-stone-850 font-semibold px-6 py-3.5 rounded-xl transition-all duration-200 text-sm tracking-wide w-full sm:w-auto">
+                Our Signature Blend
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Aesthetic Image Frame -->
+          <div class="relative min-h-[300px] lg:min-h-full w-full bg-stone-200">
+            <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&q=80&w=1000" 
+                 alt="Specialty coffee pouring process" 
+                 class="absolute inset-0 h-full w-full object-cover object-center" />
+            <!-- Soft gradient overlay overlay to visually blend the layout image in Figma -->
+            <div class="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-stone-100/90 via-stone-100/40 to-transparent"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: CATEGORIES GRID SECTION -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col gap-8">
+        
+        <!-- Headers -->
+        <div class="flex items-end justify-between border-b border-stone-200/80 pb-4">
+          <div class="flex flex-col gap-1">
+            <span class="text-xs uppercase tracking-widest text-amber-850 font-semibold">Morning Rituals</span>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">Browse by Category</h2>
+          </div>
+          <a href="products.html" class="text-sm font-semibold text-amber-850 hover:text-amber-900 transition-colors duration-200 flex items-center gap-1 group">
+            See all Gear
+            <span class="group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
+          </a>
+        </div>
+
+        <!-- 4-Column Grid -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          
+          <!-- Category Card: Coffee Beans -->
+          <a href="products.html" class="group relative bg-white border border-stone-200/80 rounded-2xl p-4 overflow-hidden transition-all duration-300 hover:shadow-md hover:border-amber-850/40">
+            <div class="aspect-video w-full rounded-xl bg-stone-100 overflow-hidden mb-4">
+              <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&q=80&w=400" 
+                   alt="Raw coffee beans" 
+                   class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            </div>
+            <h3 class="text-base font-bold text-stone-900 group-hover:text-amber-850 transition-colors duration-200">Fresh Beans</h3>
+            <p class="text-xs text-stone-500 mt-0.5">Light & Medium roasts</p>
+          </a>
+
+          <!-- Category Card: Brewing Kits -->
+          <a href="products.html" class="group relative bg-white border border-stone-200/80 rounded-2xl p-4 overflow-hidden transition-all duration-300 hover:shadow-md hover:border-amber-850/40">
+            <div class="aspect-video w-full rounded-xl bg-stone-100 overflow-hidden mb-4">
+              <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=400" 
+                   alt="Pour-over setup" 
+                   class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            </div>
+            <h3 class="text-base font-bold text-stone-900 group-hover:text-amber-850 transition-colors duration-200">Brewing Kits</h3>
+            <p class="text-xs text-stone-500 mt-0.5">Pour-over & French press</p>
+          </a>
+
+          <!-- Category Card: Ceramic Ware -->
+          <a href="products.html" class="group relative bg-white border border-stone-200/80 rounded-2xl p-4 overflow-hidden transition-all duration-300 hover:shadow-md hover:border-amber-850/40">
+            <div class="aspect-video w-full rounded-xl bg-stone-100 overflow-hidden mb-4">
+              <img src="https://images.unsplash.com/photo-1577937927133-66ef06acdf18?auto=format&fit=crop&q=80&w=400" 
+                   alt="Minimal cups" 
+                   class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            </div>
+            <h3 class="text-base font-bold text-stone-900 group-hover:text-amber-850 transition-colors duration-200">Ceramics</h3>
+            <p class="text-xs text-stone-500 mt-0.5">Hand-made matte clay</p>
+          </a>
+
+          <!-- Category Card: Gift Packs -->
+          <a href="products.html" class="group relative bg-white border border-stone-200/80 rounded-2xl p-4 overflow-hidden transition-all duration-300 hover:shadow-md hover:border-amber-850/40">
+            <div class="aspect-video w-full rounded-xl bg-stone-100 overflow-hidden mb-4">
+              <img src="https://images.unsplash.com/photo-1530906358829-e84b276e1f97?auto=format&fit=crop&q=80&w=400" 
+                   alt="Cozy box set" 
+                   class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            </div>
+            <h3 class="text-base font-bold text-stone-900 group-hover:text-amber-850 transition-colors duration-200">Curated Packs</h3>
+            <p class="text-xs text-stone-500 mt-0.5">Seasonal bundles</p>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FEATURED PRODUCTS GRID (Using Reusable Card Pattern) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+      <div class="flex flex-col gap-8">
+        
+        <div class="flex flex-col gap-1 border-b border-stone-200/80 pb-4">
+          <span class="text-xs uppercase tracking-widest text-amber-850 font-semibold">Strictly Organic</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">Featured Morning Roasts</h2>
+        </div>
+
+        <!-- Grid Container for Reusable Cards (stacks on mobile, 4-columns on desktop) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <!-- Card 1 -->
+          <article class="group relative bg-white border border-stone-200/80 rounded-2xl p-3 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+            <div class="aspect-square w-full overflow-hidden rounded-xl bg-stone-100">
+              <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=600" 
+                   alt="Signature House Blend" 
+                   class="h-full w-full object-cover object-center transition-all duration-300 group-hover:scale-105" />
+            </div>
+            <div class="mt-4 flex flex-col gap-1.5">
+              <span class="text-xs uppercase tracking-wider text-amber-850 font-semibold">Morning Roast</span>
+              <h3 class="text-base font-semibold text-stone-900">
+                <a href="product-detail.html">
+                  <span class="absolute inset-0"></span>
+                  Cozy Morning Roast
+                </a>
+              </h3>
+              <div class="flex items-center justify-between mt-1 z-10 relative">
+                <span class="text-lg font-bold text-stone-900">$18.00</span>
+                <button class="bg-stone-950 text-white text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-amber-850 transition-colors duration-200">
+                  Add
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="group relative bg-white border border-stone-200/80 rounded-2xl p-3 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+            <div class="aspect-square w-full overflow-hidden rounded-xl bg-stone-100">
+              <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=600" 
+                   alt="Ethiopian Light Brew" 
+                   class="h-full w-full object-cover object-center transition-all duration-300 group-hover:scale-105" />
+            </div>
+            <div class="mt-4 flex flex-col gap-1.5">
+              <span class="text-xs uppercase tracking-wider text-amber-850 font-semibold">Single Origin</span>
+              <h3 class="text-base font-semibold text-stone-900">
+                <a href="product-detail.html">
+                  <span class="absolute inset-0"></span>
+                  Ethiopia Yirgacheffe
+                </a>
+              </h3>
+              <div class="flex items-center justify-between mt-1 z-10 relative">
+                <span class="text-lg font-bold text-stone-900">$21.50</span>
+                <button class="bg-stone-950 text-white text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-amber-850 transition-colors duration-200">
+                  Add
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="group relative bg-white border border-stone-200/80 rounded-2xl p-3 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+            <div class="aspect-square w-full overflow-hidden rounded-xl bg-stone-100">
+              <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&q=80&w=600" 
+                   alt="Dark Roast Espresso" 
+                   class="h-full w-full object-cover object-center transition-all duration-300 group-hover:scale-105" />
+            </div>
+            <div class="mt-4 flex flex-col gap-1.5">
+              <span class="text-xs uppercase tracking-wider text-amber-850 font-semibold">Espresso Blend</span>
+              <h3 class="text-base font-semibold text-stone-900">
+                <a href="product-detail.html">
+                  <span class="absolute inset-0"></span>
+                  Slow-Drip Dark Roast
+                </a>
+              </h3>
+              <div class="flex items-center justify-between mt-1 z-10 relative">
+                <span class="text-lg font-bold text-stone-900">$19.00</span>
+                <button class="bg-stone-950 text-white text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-amber-850 transition-colors duration-200">
+                  Add
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="group relative bg-white border border-stone-200/80 rounded-2xl p-3 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+            <div class="aspect-square w-full overflow-hidden rounded-xl bg-stone-100">
+              <img src="https://images.unsplash.com/photo-1556881286-fc6915169721?auto=format&fit=crop&q=80&w=600" 
+                   alt="Matte Ceramics Cups" 
+                   class="h-full w-full object-cover object-center transition-all duration-300 group-hover:scale-105" />
+            </div>
+            <div class="mt-4 flex flex-col gap-1.5">
+              <span class="text-xs uppercase tracking-wider text-amber-850 font-semibold">Ceramics</span>
+              <h3 class="text-base font-semibold text-stone-900">
+                <a href="product-detail.html">
+                  <span class="absolute inset-0"></span>
+                  Nordic Matte Cup (Grey)
+                </a>
+              </h3>
+              <div class="flex items-center justify-between mt-1 z-10 relative">
+                <span class="text-lg font-bold text-stone-900">$24.00</span>
+                <button class="bg-stone-950 text-white text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-amber-850 transition-colors duration-200">
+                  Add
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: MINIMALIST PROMOTIONAL BANNER -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="bg-stone-950 text-stone-100 rounded-3xl overflow-hidden border border-stone-800 shadow-sm py-12 px-6 sm:px-12 md:py-16 md:px-16 relative">
+        <div class="max-w-xl flex flex-col items-start gap-4 sm:gap-6 z-10 relative">
+          <span class="text-xs tracking-widest uppercase font-semibold text-amber-850">The Cozy Newsletter</span>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-none">Subscribe to fresh roasts. Save 15% today.</h2>
+          <p class="text-stone-400 text-sm sm:text-base leading-relaxed">
+            Get curated home-brewing tips, invitations to local tasting events, and exclusive access to monthly single-origin micro-lots. No spam, only warmth.
+          </p>
+          
+          <!-- Simple CSS Form Mockup (Pure HTML & Tailwind style, no functional JS) -->
+          <div class="flex flex-col sm:flex-row w-full gap-3 mt-2">
+            <input type="email" placeholder="Your morning email..." required class="bg-stone-900 border border-stone-800 rounded-xl px-4 py-3 text-sm text-white placeholder-stone-500 focus:outline-none focus:ring-1 focus:ring-amber-850 focus:border-amber-850 w-full">
+            <button type="submit" class="bg-amber-850 hover:bg-amber-900 text-white text-sm font-semibold px-6 py-3 rounded-xl transition-colors duration-200 shrink-0">
+              Join Club
+            </button>
+          </div>
+        </div>
+        
+        <!-- Pure CSS ambient circle for premium graphic styling in background -->
+        <div class="absolute -right-10 -bottom-10 h-72 w-72 rounded-full bg-amber-850/10 blur-3xl"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SECTION 6: FOOTER -->
+  <footer class="bg-stone-100 border-t border-stone-200/80 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        
+        <!-- Brand Info -->
+        <div class="flex flex-col gap-4">
+          <a href="index.html" class="flex items-center gap-2">
+            <span class="h-8 w-8 rounded-lg bg-amber-850 flex items-center justify-center text-white font-extrabold text-lg tracking-tighter">C</span>
+            <span class="text-lg font-bold tracking-tight text-stone-900">CozyBrew<span class="text-amber-850">.</span></span>
+          </a>
+          <p class="text-xs sm:text-sm text-stone-500 leading-relaxed">
+            A mini portfolio showcase for absolute beginners learning the beautiful synergy of Figma & Tailwind CSS. Designed to inspire.
+          </p>
+        </div>
+
+        <!-- Links Box 1 -->
+        <div class="flex flex-col gap-3">
+          <h4 class="text-xs uppercase tracking-widest text-stone-900 font-bold">Quick Shop</h4>
+          <ul class="flex flex-col gap-2">
+            <li><a href="products.html" class="text-xs sm:text-sm text-stone-600 hover:text-amber-850 transition-colors duration-200 font-medium">Coffee Beans</a></li>
+            <li><a href="products.html" class="text-xs sm:text-sm text-stone-600 hover:text-amber-850 transition-colors duration-200 font-medium">Specialty Mugs</a></li>
+            <li><a href="products.html" class="text-xs sm:text-sm text-stone-600 hover:text-amber-850 transition-colors duration-200 font-medium">Brewing Accessories</a></li>
+          </ul>
+        </div>
+
+        <!-- Links Box 2 -->
+        <div class="flex flex-col gap-3">
+          <h4 class="text-xs uppercase tracking-widest text-stone-900 font-bold">Our Philosophy</h4>
+          <ul class="flex flex-col gap-2">
+            <li><a href="#" class="text-xs sm:text-sm text-stone-600 hover:text-amber-850 transition-colors duration-200 font-medium">About Roasting</a></li>
+            <li><a href="#" class="text-xs sm:text-sm text-stone-600 hover:text-amber-850 transition-colors duration-200 font-medium">Sustainable Farms</a></li>
+            <li><a href="#" class="text-xs sm:text-sm text-stone-600 hover:text-amber-850 transition-colors duration-200 font-medium">Our Story</a></li>
+          </ul>
+        </div>
+
+        <!-- Links Box 3 -->
+        <div class="flex flex-col gap-3">
+          <h4 class="text-xs uppercase tracking-widest text-stone-900 font-bold">Contact & Help</h4>
+          <ul class="flex flex-col gap-2">
+            <li><a href="#" class="text-xs sm:text-sm text-stone-600 hover:text-amber-850 transition-colors duration-200 font-medium">FAQ Support</a></li>
+            <li><span class="text-xs sm:text-sm text-stone-600 font-medium">hello@cozybrew.shop</span></li>
+            <li><span class="text-xs sm:text-sm text-stone-600 font-medium">+1 (800) 555-COZY</span></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Copyright Bottom Bar -->
+      <div class="border-t border-stone-200/60 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-stone-500 font-medium">&copy; 2026 CozyBrew & Co. Built purely for learning purposes.</p>
+        <div class="flex gap-4">
+          <span class="text-xs text-stone-400 font-medium">Designed in Figma</span>
+          <span class="text-xs text-stone-400 font-medium">Stylized in Tailwind</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
